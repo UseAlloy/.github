@@ -25,7 +25,9 @@ If the branch is not yet created, pass it to the script:
 
 If a PR was created for the existing, incorrectly-named branch, close that PR. Create a new PR for the new correctly-named branch.
 
-Use this fallback format when the ticket ID is not known at all: `task/<label>`
+When the ticket ID is not known, offer to create a Linear issue and use its branch name. Pick the team from the user's own teams (`get_user` with `me`): drop any team that is an ancestor, per `parentId` from `list_teams`, of another team they belong to. If more than one team remains, choose the one with most of the user's recent issues (`list_issues` with assignee `me`). Ask only if that is a close call.
+
+Use `task/<label>` only when there is no Linear access. It fails the validator, the pre-push hook and CI.
 
 If using the Cursor Cloud `ManagePullRequest` tool to create the branch and PR, enable the `skip_branch_prefix_check` parameter to bypass Cursor's pre-existing branch naming checks.
 
@@ -45,7 +47,7 @@ Where:
 - `<ticket>` - a ticket ID in all uppercase, e.g. MYTEAM-123
 - `<label>` - a short description lowercase letters, numbers, and dashes
 
-For a Linear issue, use the issue's git branch name as-is. Linear shows it as "Copy git branch name", and the Linear API returns it as `gitBranchName`.
+For a Linear issue, use the issue's git branch name, replacing any underscore with a hyphen since `<label>` allows only `a-z0-9-`. Linear shows it as "Copy git branch name", and the Linear API returns it as `gitBranchName`.
 
 The ticket ID is known when:
 
